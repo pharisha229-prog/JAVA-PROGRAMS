@@ -1,0 +1,37 @@
+
+import java.util.Arrays;
+
+public class LazySlotPopulation {
+
+    public static void initWorkerIds(String[] workerIds, String prefix) {
+
+        if (workerIds == null || prefix == null) {
+            throw new IllegalArgumentException("Arguments cannot be null");
+        }
+
+        // Use parallel generation for large arrays
+        if (workerIds.length >= 10000) {
+
+            Arrays.parallelSetAll(workerIds,
+                i -> prefix + String.format("%03d", i));
+
+        } else {
+
+            // Use normal generation for small arrays
+            Arrays.setAll(workerIds,
+                i -> prefix + String.format("%03d", i));
+        }
+    }
+
+    public static void main(String[] args) {
+
+        String[] workerIds = new String[5];
+
+        initWorkerIds(workerIds, "worker-");
+
+        System.out.println("Worker IDs:");
+
+        Arrays.stream(workerIds)
+              .forEach(System.out::println);
+    }
+}
